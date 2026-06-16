@@ -1,9 +1,12 @@
+import os
 import yaml
 
-def load_config(path="config/config.yaml"):
-    with open(path, "r") as file:
-        config = yaml.safe_load(file)
-    return config
+# Resolves absolutely to /opt/airflow/config.yaml inside Docker
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_PATH = os.path.join(BASE_DIR, "config.yaml")
 
+def load_config():
+    with open(CONFIG_PATH, "r") as file:
+        return yaml.safe_load(file)
 
-config = load_config()
+CONFIG = load_config()

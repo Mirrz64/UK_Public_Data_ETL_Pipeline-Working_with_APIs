@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_regional_health_metrics
+    description: "Gold tier consolidated daily regional health metrics combining NHS waiting times and government population indices."
+    columns:
+      - name: metric_hash_id
+        description: "Primary key generated via surrogate hash."
+        tests:
+          - unique
+          - not_null
+
+      - name: region_name
+        description: "The reporting geographic region."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Uk', 'UK', 'uk']
+
+      - name: record_date
+        description: "The daily snapshot date for the metrics."
+        tests:
+          - not_null
+
+      - name: avg_waiting_time_minutes
+        description: "The mathematically averaged emergency department waiting time."
+        tests:
+          - not_null
+          - assert_positive_value
+
+      - name: total_hospitals_reporting
+        description: "Distinct count of physical hospital facilities contributing data to this snapshot."
+        tests:
+          - not_null
+          - assert_positive_value

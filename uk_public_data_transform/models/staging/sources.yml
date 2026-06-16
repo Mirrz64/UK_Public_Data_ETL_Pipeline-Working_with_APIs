@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_uk_data
+    database: uk_public_data
+    schema: public
+    tables:
+      - name: gov_stats
+      - name: hospital_wait_times

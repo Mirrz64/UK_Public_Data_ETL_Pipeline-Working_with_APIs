@@ -1,5 +1,4 @@
-pandas
-requests
-psycopg2-binary
-apache-airflow
-sqlalchemy
+pandas>=2.2.2
+requests==2.31.0
+psycopg2-binary>=2.9.10
+pyyaml==6.0.1

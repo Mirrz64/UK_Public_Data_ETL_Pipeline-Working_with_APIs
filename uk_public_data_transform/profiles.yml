@@ -1,0 +1,12 @@
+uk_public_data_transform:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: airflow
+      password: airflow
+      dbname: uk_public_data
+      schema: public
+      threads: 4

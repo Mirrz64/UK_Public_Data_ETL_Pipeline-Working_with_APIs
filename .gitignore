@@ -1,35 +1,36 @@
-# Python
+# Python bytecode and caching
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
+
+# Virtual environments
 env/
 venv/
 .venv/
 
-# Airflow
+# Airflow local runtime files
 airflow.db
 airflow.cfg
 logs/
 *.pid
 
-# Data files (VERY IMPORTANT)
+# Data storage (Prevents raw datasets from leaking or creating oversized commits)
+data/
 data/raw/
 data/processed/
 *.csv
 *.parquet
 
-# Environment variables
+# Environment configuration variables
 .env
+config.yaml
 
-# IDE / OS
+# IDE / OS metadata configurations
 .vscode/
 .idea/
 .DS_Store
 
-# Docker
+# Log tracking files
 *.log
-
-# Config
-config.yaml
